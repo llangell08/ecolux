@@ -14,6 +14,7 @@ export type Product = {
   description: string;
   category: string;
   image: ImagePlaceholder;
+  specs: Record<string, string>;
 };
 
 export const categories: Category[] = [
@@ -36,6 +37,12 @@ export const products: Product[] = [
     description: 'Bombilla de filamento LED de alta eficiencia con diseño clásico A60. Perfecta para iluminación decorativa y ambiental con un bajo consumo de energía.',
     category: 'bombillas',
     image: PlaceHolderImages.find((img) => img.id === 'product-bulb')!,
+    specs: {
+      Potencia: '4W',
+      Voltaje: '110-240V',
+      'Temperatura de Color': '2700K',
+      'Flujo Luminoso': '400lm',
+    }
   },
   {
     id: '2',
@@ -45,6 +52,12 @@ export const products: Product[] = [
     description: 'Luminaria solar para alumbrado público de 500W con panel de alta eficiencia y batería de larga duración. Encendido automático al anochecer.',
     category: 'solar-street-light',
     image: PlaceHolderImages.find((img) => img.id === 'product-solar-street')!,
+    specs: {
+      Potencia: '500W',
+      'Panel Solar': 'Policristalino 6V/25W',
+      Batería: 'Litio 3.2V/20Ah',
+      'Tiempo de Carga': '6-8 horas',
+    }
   },
   {
     id: '3',
@@ -54,6 +67,12 @@ export const products: Product[] = [
     description: 'Luz industrial tipo UFO de 150W para naves y almacenes. Alta luminosidad y disipación de calor eficiente para uso intensivo.',
     category: 'interior',
     image: PlaceHolderImages.find((img) => img.id === 'product-ufo-highbay')!,
+    specs: {
+      Potencia: '150W',
+      Eficiencia: '150 lm/W',
+      'Ángulo de Apertura': '120°',
+      'Protección IP': 'IP65',
+    }
   },
   {
     id: '4',
@@ -63,6 +82,12 @@ export const products: Product[] = [
     description: 'Tubo LED T8 de 18W y 120cm. Reemplazo directo de tubos fluorescentes, ofreciendo hasta un 60% de ahorro de energía.',
     category: 'tubos',
     image: PlaceHolderImages.find((img) => img.id === 'product-led-tube')!,
+    specs: {
+      Potencia: '18W',
+      Longitud: '120cm',
+      'Tipo de Conexión': 'Un solo extremo',
+      'Vida Útil': '30,000 horas',
+    }
   },
   {
     id: '5',
@@ -72,6 +97,12 @@ export const products: Product[] = [
     description: 'Reflector LED solar de 100W con sensor de movimiento y control remoto. Ideal para jardines, patios y zonas de seguridad.',
     category: 'solar-floodlight',
     image: PlaceHolderImages.find((img) => img.id === 'product-floodlight')!,
+    specs: {
+      Potencia: '100W',
+      'Panel Solar': 'Policristalino 5V/15W',
+      Batería: 'Litio 3.2V/10Ah',
+      'Control Remoto': 'Sí',
+    }
   },
   {
     id: '6',
@@ -81,6 +112,12 @@ export const products: Product[] = [
     description: 'Luminaria de emergencia LED de 3W con batería de respaldo de 90 minutos. Cumple con normativas de seguridad.',
     category: 'emergencia',
     image: PlaceHolderImages.find((img) => img.id === 'product-emergency')!,
+    specs: {
+      Potencia: '3W',
+      'Autonomía': '90 minutos',
+      'Tiempo de Carga': '24 horas',
+      'Montaje': 'Pared o techo',
+    }
   },
   {
     id: '7',
@@ -90,5 +127,11 @@ export const products: Product[] = [
     description: 'Guirnalda de luces LED de 10 metros para uso interior y exterior. Perfecta para eventos y decoración festiva.',
     category: 'decorativas',
     image: PlaceHolderImages.find((img) => img.id === 'product-decorative')!,
+    specs: {
+      Longitud: '10 metros',
+      'Cantidad de LED': '100',
+      'Uso': 'Interior/Exterior',
+      'Alimentación': 'Enchufe',
+    }
   },
 ];

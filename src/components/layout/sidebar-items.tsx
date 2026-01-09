@@ -11,8 +11,7 @@ import {
   SidebarMenuButton,
 } from '@/components/ui/sidebar';
 import { categories } from '@/lib/data';
-import { cn } from '@/lib/utils';
-import { Mountain } from 'lucide-react';
+import Image from 'next/image';
 
 export function SidebarItems() {
   const pathname = usePathname();
@@ -23,8 +22,7 @@ export function SidebarItems() {
     <>
       <SidebarHeader className="hidden md:flex">
         <Link href="/" className="flex items-center gap-2 font-headline text-lg font-bold text-sidebar-primary-foreground">
-          <Mountain className="h-6 w-6" />
-          <h1>MAXUS</h1>
+           <Image src="/ecolux-logo.png" alt="Ecolux Logo" width={140} height={40} className="object-contain" />
         </Link>
       </SidebarHeader>
       <SidebarContent>

@@ -4,14 +4,13 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
-import { Menu, Mountain } from 'lucide-react';
+import { Menu } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { categories } from '@/lib/data';
+import Image from 'next/image';
 
 const navLinks = [
   { href: '/', label: 'Inicio' },
   { href: '/products', label: 'Productos' },
-  { href: '/ai-finder', label: 'Buscador AI' },
   { href: '/about', label: 'Sobre Nosotros' },
   { href: '/contact', label: 'Contacto' },
 ];
@@ -46,8 +45,7 @@ export function MainNav() {
           <SheetContent side="right">
             <nav className="grid gap-6 text-lg font-medium">
               <Link href="/" className="flex items-center gap-2 font-headline text-lg font-bold text-primary">
-                <Mountain className="h-6 w-6" />
-                <span>MAXUS</span>
+                <Image src="/ecolux-logo.png" alt="Ecolux Logo" width={140} height={40} />
               </Link>
               {navLinks.map(({ href, label }) => (
                 <Link

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { MainNav } from './main-nav';
 import { SidebarTrigger } from '../ui/sidebar';
-import { Mountain } from 'lucide-react';
+import Image from 'next/image';
 
 export function Header() {
   return (
@@ -11,8 +11,7 @@ export function Header() {
           <SidebarTrigger />
         </div>
         <Link href="/" className="flex items-center gap-2 font-headline text-lg font-bold text-primary">
-          <Mountain className="h-6 w-6" />
-          <h1>MAXUS <span className="font-light text-foreground/80">SOLAR & LED</span></h1>
+          <Image src="/ecolux-logo.png" alt="Ecolux Logo" width={140} height={40} className="object-contain" />
         </Link>
       </div>
       <div className="flex flex-1 items-center justify-end">

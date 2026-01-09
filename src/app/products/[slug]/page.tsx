@@ -4,6 +4,8 @@ import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Table, TableBody, TableCell, TableRow } from '@/components/ui/table';
 
 export async function generateStaticParams() {
   return products.map((product) => ({
@@ -17,8 +19,6 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
   if (!product) {
     notFound();
   }
-
-  const categoryInfo = products.find(p => p.category === product.category);
   
   return (
     <div className="container mx-auto py-8">
@@ -46,6 +46,25 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
             </Button>
           </div>
         </div>
+      </div>
+      <div className="mt-12">
+        <Card>
+          <CardHeader>
+            <CardTitle>Ficha Técnica</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <Table>
+              <TableBody>
+                {Object.entries(product.specs).map(([key, value]) => (
+                  <TableRow key={key}>
+                    <TableCell className="font-semibold">{key}</TableCell>
+                    <TableCell>{value}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </CardContent>
+        </Card>
       </div>
     </div>
   );
