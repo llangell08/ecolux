@@ -8,7 +8,15 @@ const nextConfig: NextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
+  
+  // START: GH Pages config
+  output: 'export',
+  // END: GH Pages config
+
   images: {
+    // START: GH Pages config
+    unoptimized: true,
+    // END: GH Pages config
     remotePatterns: [
       {
         protocol: 'https',
