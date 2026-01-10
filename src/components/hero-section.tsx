@@ -1,8 +1,8 @@
 import Image from 'next/image';
-import type { ImagePlaceholder } from '@/lib/placeholder-images';
+import type { Image as ImageType } from '@/lib/data';
 
 type HeroSectionProps = {
-  image?: ImagePlaceholder;
+  image?: ImageType;
   title: string;
   subtitle: string;
 };

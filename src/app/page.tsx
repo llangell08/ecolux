@@ -1,11 +1,9 @@
 import { HeroSection } from '@/components/hero-section';
 import { ProductGrid } from '@/components/product-grid';
-import { products } from '@/lib/data';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { products, heroImage } from '@/lib/data';
 
 export default function Home() {
   const featuredProducts = products.slice(0, 8);
-  const heroImage = PlaceHolderImages.find((img) => img.id === 'hero-banner');
 
   return (
     <div className="flex flex-col gap-12">

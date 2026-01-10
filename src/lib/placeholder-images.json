@@ -1,52 +1,71 @@
-{
-  "placeholderImages": [
-    {
-      "id": "hero-banner",
-      "description": "Hero banner showing a modern factory with LED lighting",
-      "imageUrl": "https://images.unsplash.com/photo-1642391326200-0e6736b0c775?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxMRUQlMjBmYWN0b3J5fGVufDB8fHx8MTc2NzkxNTM0OHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "LED factory"
-    },
-    {
-      "id": "product-bulb",
-      "description": "A60 filament LED bulb",
-      "imageUrl": "https://images.unsplash.com/photo-1674659719067-8735479ba10c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxMRUQlMjBidWxifGVufDB8fHx8MTc2NzkxNTM0OHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "LED bulb"
-    },
-    {
-      "id": "product-solar-street",
-      "description": "Solar powered LED street light",
-      "imageUrl": "https://images.unsplash.com/photo-1586995942222-7af8ba44632c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxzb2xhciUyMGxpZ2h0fGVufDB8fHx8MTc2NzkxNTM0OHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "solar light"
-    },
-    {
-      "id": "product-ufo-highbay",
-      "description": "UFO style high-bay industrial light",
-      "imageUrl": "https://images.unsplash.com/photo-1544861273-8c4911a7924c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxpbmR1c3RyaWFsJTIwbGlnaHR8ZW58MHx8fHwxNzY3OTE1MzQ4fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "industrial light"
-    },
-    {
-      "id": "product-led-tube",
-      "description": "T8 LED tube light",
-      "imageUrl": "https://images.unsplash.com/photo-1603757981609-9aa146d91fb0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxMRUQlMjB0dWJlfGVufDB8fHx8MTc2NzkxNTM0OHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "LED tube"
-    },
-    {
-      "id": "product-floodlight",
-      "description": "Outdoor LED floodlight",
-      "imageUrl": "https://images.unsplash.com/photo-1638146970777-b381784dac15?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxmbG9vZGxpZ2h0fGVufDB8fHx8MTc2NzkxNTM0OHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "floodlight"
-    },
-    {
-      "id": "product-emergency",
-      "description": "LED emergency exit light",
-      "imageUrl": "https://images.unsplash.com/photo-1706248504630-d165ae5f7134?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxlbWVyZ2VuY3klMjBsaWdodHxlbnwwfHx8fDE3Njc4ODU3MjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "emergency light"
-    },
-    {
-      "id": "product-decorative",
-      "description": "Decorative string LED lights",
-      "imageUrl": "https://images.unsplash.com/photo-1763976436399-4bec53f12c5a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxkZWNvcmF0aXZlJTIwbGlnaHRzfGVufDB8fHx8MTc2NzkxNTM0OHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "decorative lights"
-    }
-  ]
+import { products } from '@/lib/data';
+import { notFound } from 'next/navigation';
+import Image from 'next/image';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Table, TableBody, TableCell, TableRow } from '@/components/ui/table';
+
+export async function generateStaticParams() {
+  return products.map((product) => ({
+    slug: product.slug,
+  }));
+}
+
+export default function ProductDetailPage({ params }: { params: { slug: string } }) {
+  const product = products.find((p) => p.slug === params.slug);
+
+  if (!product) {
+    notFound();
+  }
+  
+  return (
+    <div className="container mx-auto py-8">
+      <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
+        <div className="relative aspect-square rounded-lg overflow-hidden">
+          <Image
+            src={product.image.imageUrl}
+            alt={product.image.description}
+            fill
+            className="object-cover"
+            sizes="(max-width: 768px) 100vw, 50vw"
+            data-ai-hint={product.image.imageHint}
+          />
+        </div>
+        <div className="flex flex-col justify-center">
+          <Badge variant="secondary" className="w-fit mb-2">{product.category}</Badge>
+          <h1 className="text-3xl md:text-4xl font-bold font-headline">{product.name}</h1>
+          <p className="text-lg text-muted-foreground mt-2">Modelo: {product.model}</p>
+          <p className="mt-4 text-base text-foreground/80 leading-relaxed">
+            {product.description}
+          </p>
+          <div className="mt-8">
+            <Button asChild>
+              <Link href="/contact">Solicitar cotización</Link>
+            </Button>
+          </div>
+        </div>
+      </div>
+      <div className="mt-12">
+        <Card>
+          <CardHeader>
+            <CardTitle>Ficha Técnica</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <Table>
+              <TableBody>
+                {Object.entries(product.specs).map(([key, value]) => (
+                  <TableRow key={key}>
+                    <TableCell className="font-semibold">{key}</TableCell>
+                    <TableCell>{value}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
 }
