@@ -4,7 +4,7 @@ import { products } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function Home() {
-  const featuredProducts = products.slice(0, 4);
+  const featuredProducts = products.slice(0, 8);
   const heroImage = PlaceHolderImages.find((img) => img.id === 'hero-banner');
 
   return (

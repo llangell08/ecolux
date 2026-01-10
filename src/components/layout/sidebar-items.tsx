@@ -11,7 +11,7 @@ import {
   SidebarMenuButton,
 } from '@/components/ui/sidebar';
 import { categories } from '@/lib/data';
-import Image from 'next/image';
+import { EcoluxLogo } from '../ecolux-logo';
 
 export function SidebarItems() {
   const pathname = usePathname();
@@ -22,7 +22,7 @@ export function SidebarItems() {
     <>
       <SidebarHeader className="hidden md:flex">
         <Link href="/" className="flex items-center gap-2 font-headline text-lg font-bold text-sidebar-primary-foreground">
-           <Image src="/ecolux-logo.png" alt="Ecolux Logo" width={140} height={40} className="object-contain" />
+           <EcoluxLogo className="h-10 w-auto object-contain" />
         </Link>
       </SidebarHeader>
       <SidebarContent>

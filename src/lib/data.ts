@@ -134,4 +134,19 @@ export const products: Product[] = [
       'Alimentación': 'Enchufe',
     }
   },
+  {
+    id: '8',
+    slug: 'reflector-exterior',
+    name: 'Reflector Exterior',
+    model: 'EXT-FL-200W',
+    description: 'Potente reflector de 200W para la iluminación de exteriores. Su diseño robusto es ideal para fachadas, monumentos y grandes áreas.',
+    category: 'exterior',
+    image: PlaceHolderImages.find(p => p.id === 'product-floodlight')!,
+    specs: {
+        Potencia: '200W',
+        Voltaje: '100-277V',
+        'Protección IP': 'IP66',
+        CRI: '>80',
+    },
+  }
 ];

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { MainNav } from './main-nav';
 import { SidebarTrigger } from '../ui/sidebar';
-import Image from 'next/image';
+import { EcoluxLogo } from '../ecolux-logo';
 
 export function Header() {
   return (
@@ -11,7 +11,7 @@ export function Header() {
           <SidebarTrigger />
         </div>
         <Link href="/" className="flex items-center gap-2 font-headline text-lg font-bold text-primary">
-          <Image src="/ecolux-logo.png" alt="Ecolux Logo" width={140} height={40} className="object-contain" />
+          <EcoluxLogo className="h-8 w-auto" />
         </Link>
       </div>
       <div className="flex flex-1 items-center justify-end">
