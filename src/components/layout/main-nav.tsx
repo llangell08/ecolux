@@ -4,11 +4,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
-import { LogOut, Menu, User } from 'lucide-react';
+import { Menu } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { useUser } from '@/firebase';
-import { getAuth, signOut } from 'firebase/auth';
-import { useToast } from '@/hooks/use-toast';
 import { EcoluxLogo } from '../ecolux-logo';
 
 const navLinks = [
@@ -20,25 +17,6 @@ const navLinks = [
 
 export function MainNav() {
   const pathname = usePathname();
-  const { user, isLoading } = useUser();
-  const { toast } = useToast();
-
-  const handleSignOut = async () => {
-    try {
-      await signOut(getAuth());
-      toast({
-        title: 'Sesión cerrada',
-        description: 'Has cerrado sesión exitosamente.',
-      });
-    } catch (error) {
-      console.error(error);
-      toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: 'No se pudo cerrar la sesión.',
-      });
-    }
-  };
 
   return (
     <>
@@ -55,31 +33,6 @@ export function MainNav() {
             {label}
           </Link>
         ))}
-        {!isLoading &&
-          (user ? (
-            <>
-              <Link
-                href="/admin/dashboard"
-                className={cn(
-                  'transition-colors hover:text-foreground/80',
-                  pathname === '/admin/dashboard' ? 'text-foreground' : 'text-foreground/60'
-                )}
-              >
-                Dashboard
-              </Link>
-              <Button variant="ghost" size="icon" onClick={handleSignOut}>
-                <LogOut className="h-5 w-5" />
-                <span className="sr-only">Cerrar sesión</span>
-              </Button>
-            </>
-          ) : (
-            <Button asChild variant="ghost" size="icon">
-              <Link href="/login">
-                <User className="h-5 w-5" />
-                <span className="sr-only">Iniciar sesión</span>
-              </Link>
-            </Button>
-          ))}
       </nav>
       <div className="md:hidden">
         <Sheet>
@@ -103,27 +56,6 @@ export function MainNav() {
                   {label}
                 </Link>
               ))}
-                {!isLoading &&
-          (user ? (
-            <>
-              <Link
-                href="/admin/dashboard"
-                className={cn('hover:text-foreground', pathname === '/admin/dashboard' ? 'text-foreground' : 'text-muted-foreground')}
-              >
-                Dashboard
-              </Link>
-              <Button variant="ghost" onClick={handleSignOut} className='justify-start text-muted-foreground p-0 text-lg h-auto'>
-                Cerrar sesión
-              </Button>
-            </>
-          ) : (
-             <Link
-                href="/login"
-                className='text-muted-foreground'
-              >
-                Iniciar sesión
-              </Link>
-          ))}
             </nav>
           </SheetContent>
         </Sheet>
