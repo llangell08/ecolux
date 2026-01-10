@@ -1,5 +1,9 @@
 import type {NextConfig} from 'next';
 
+const isGithubActions = process.env.GITHUB_ACTIONS === 'true';
+
+const repo = 'ecolux';
+
 const nextConfig: NextConfig = {
   /* config options here */
   typescript: {
@@ -9,14 +13,13 @@ const nextConfig: NextConfig = {
     ignoreDuringBuilds: true,
   },
   
-  // START: GH Pages config
   output: 'export',
-  // END: GH Pages config
+  
+  assetPrefix: isGithubActions ? `/${repo}/` : undefined,
+  basePath: isGithubActions ? `/${repo}` : undefined,
 
   images: {
-    // START: GH Pages config
     unoptimized: true,
-    // END: GH Pages config
     remotePatterns: [
       {
         protocol: 'https',
